@@ -586,7 +586,9 @@ export default function Planning({ onNavigate }) {
         className="border border-gray-200 rounded-xl overflow-auto"
         style={{ maxHeight: 'calc(100vh - 185px)' }}
       >
-        <div>
+        {/* Even breed als de volledige tabel, zodat de sticky kopregels bij horizontaal
+            scrollen hun achtergrond houden (anders schijnen de rijen erdoorheen). */}
+        <div style={{ minWidth: naamBreedte + zDagen.length * dagBreedte }}>
 
           {/* Week-header — sticky top */}
           <div
