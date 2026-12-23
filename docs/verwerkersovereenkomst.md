@@ -90,9 +90,13 @@ Verwerker maakt gebruik van de volgende sub-verwerkers:
 | Sub-verwerker | Rol | Locatie |
 |---|---|---|
 | Supabase Inc. | Database en authenticatie | Londen, Verenigd Koninkrijk* |
-| Vercel Inc. | Hosting van de webapplicatie | Statische bestanden (geen persoonsgegevens) |
+| Vercel Inc. | Hosting van de webapplicatie (technische gegevens zoals IP-adres in serverlogs) | Verenigde Staten / wereldwijd netwerk** |
+| Functional Software Inc. (Sentry) | Foutregistratie (technische gegevens zoals IP-adres en browsertype) | Frankfurt, Duitsland (EU) |
+| Resend Inc. | Verzending van uitnodigings- en wachtwoordherstelmails (e-mailadres) | Verenigde Staten** |
 
 *Het Verenigd Koninkrijk beschikt over een adequaatheidsbesluit van de Europese Commissie (d.d. 28 juni 2021), op grond waarvan doorgifte van persoonsgegevens naar het VK is toegestaan.
+
+**Doorgifte naar deze sub-verwerkers vindt plaats op basis van passende waarborgen in de zin van artikel 46 AVG, zoals de standaardcontractbepalingen van de Europese Commissie.
 
 Verwerker zal Verwerkingsverantwoordelijke vooraf informeren bij wijzigingen in de sub-verwerkers. Verwerkingsverantwoordelijke heeft het recht hiertegen bezwaar te maken.
 
@@ -100,7 +104,7 @@ Verwerker zal Verwerkingsverantwoordelijke vooraf informeren bij wijzigingen in 
 
 ## Artikel 6 — Doorgifte buiten de EER
 
-Persoonsgegevens worden verwerkt binnen de Europese Economische Ruimte (EER) of het Verenigd Koninkrijk (adequaatheidsbesluit). Er vindt geen doorgifte plaats naar landen buiten de EER zonder adequaatheidsbesluit.
+Persoonsgegevens worden in hoofdzaak verwerkt binnen de Europese Economische Ruimte (EER) of het Verenigd Koninkrijk (adequaatheidsbesluit). Voor zover sub-verwerkers (zie artikel 5) gegevens verwerken in landen buiten de EER zonder adequaatheidsbesluit, gebeurt dit uitsluitend op basis van passende waarborgen in de zin van artikel 46 AVG.
 
 ---
 

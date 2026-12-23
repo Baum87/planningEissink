@@ -1,6 +1,6 @@
 # Privacyverklaring Planning-applicatie
 
-*Laatste wijziging: juni 2026*
+*Laatste wijziging: december 2026*
 
 ---
 
@@ -38,11 +38,21 @@ Uw gegevens worden nooit gebruikt voor commerciële doeleinden of gedeeld met de
 
 Uw gegevens worden bewaard zolang uw werkgever gebruik maakt van deze applicatie. Na beëindiging worden uw gegevens op verzoek verwijderd.
 
+Wijzigingen in de planning, projecten en monteursgegevens worden vastgelegd in een wijzigingslogboek (wie heeft wat en wanneer gewijzigd). Deze logregels kunnen een kopie van de gewijzigde gegevens bevatten en worden maximaal 12 maanden bewaard.
+
 ---
 
 ## Waar worden uw gegevens opgeslagen?
 
 Uw gegevens worden opgeslagen bij **Supabase** (Londen, Verenigd Koninkrijk). Het Verenigd Koninkrijk heeft een adequaatheidsbesluit van de Europese Commissie, waardoor uw gegevens dezelfde bescherming genieten als binnen de EU.
+
+Daarnaast schakelen wij de volgende dienstverleners (sub-verwerkers) in:
+
+- **Vercel** — hosting van de webapplicatie (technische gegevens zoals IP-adres in serverlogs)
+- **Sentry** (servers in de EU, Duitsland) — foutmeldingen, om storingen op te sporen en op te lossen (technische gegevens zoals IP-adres en browsertype)
+- **Resend** — verzenden van uitnodigings- en wachtwoordherstelmails (e-mailadres)
+
+Waar een dienstverlener gegevens buiten de EER verwerkt, gebeurt dat op basis van passende waarborgen, zoals de standaardcontractbepalingen van de Europese Commissie.
 
 ---
 

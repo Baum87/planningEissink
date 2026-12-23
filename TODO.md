@@ -199,7 +199,7 @@ Bijgehouden naast CONTEXT.md — technische context staat daar.
       `alter table profielen add constraint afkorting_unique_per_tenant unique(tenant_id, afkorting);`
 
 - [x] **Bestaande gebruikers: afkorting toevoegen aan app_metadata**
-      Uitgevoerd voor remco@baumeister.nl (RB) en initialen veld opgeruimd.
+      Uitgevoerd voor het admin-account (RB) en initialen veld opgeruimd.
 
 - [x] **Mobiele weergave Overzicht — gelijktrekken met Planning**
       3-daagse navigatie, compacte naamkolom, toolbar stabiel, naam/werknummer omgedraaid. ✓
