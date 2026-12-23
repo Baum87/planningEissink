@@ -134,6 +134,7 @@ profiel.afkorting || profiel.weergave_naam
 ## Supabase projecten
 - Test/ontwikkeling: planning_app (project ID: zie .env)
 - Oud Eissink project (archief, niet aanraken): qrnsjldoeobipqclpdxu
+- Dashboard-instellingen (Auth, SMTP, e-mailsjablonen, cron, extensies): zie docs/supabase-configuratie.md
 
 ## Migraties
 ```
@@ -155,6 +156,15 @@ profiel.afkorting || profiel.weergave_naam
 015_revoke_anon_helper_functies.sql  — REVOKE EXECUTE op helper functies voor anon rol
 016_audit_log_triggers.sql          — AFTER triggers (log_wijziging) op projecten, monteurs, toewijzingen
 017_favicon_url_tenant.sql          — favicon_url kolom verwijderd; data overgenomen naar logo_url
+018_prognose_projecten.sql          — prognose-tijdlijn (prognose_projecten)
+019_audit_prognose_projecten.sql    — audit-trigger op prognose_projecten
+020_avatar_kleur_profielen.sql      — avatar_kleur op profielen
+021_door_bouwvak.sql                — door_bouwvak vlag op prognose_projecten
+022_optionele_startdatum.sql        — start_datum en duur_weken optioneel
+023_drop_kleur_prognose_projecten.sql — kleur-kolom verwijderd (kleur via projectleider)
+024_prognose_bezetting.sql          — per-week bezetting-override
+025_audit_log_beveiliging_bewaartermijn.sql — gebruikers mogen niet in audit_log schrijven;
+                                      opschonen_audit_log() (12 maanden), dagelijks via pg_cron
 ```
 
 Eissink-data migratiescripts (eenmalig):
