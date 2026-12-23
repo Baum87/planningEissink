@@ -30,30 +30,44 @@ export function AuthProvider({ children }) {
       const queryParams = new URLSearchParams(window.location.search)
       const type = hashParams.get('type') || queryParams.get('type')
       const code = queryParams.get('code')
+      const tokenHash = queryParams.get('token_hash')
       const accessToken = hashParams.get('access_token')
       const refreshToken = hashParams.get('refresh_token')
-      const isUitnodigingOfReset = type === 'invite' || type === 'recovery'
-      const heeftToken = !!code || (!!accessToken && !!refreshToken)
+      const linkFoutCode = hashParams.get('error_code') || queryParams.get('error_code')
+      const heeftToken = !!code || !!tokenHash || (!!accessToken && !!refreshToken)
 
-      if (isUitnodigingOfReset && heeftToken) {
-        // Eerst een eventuele al actieve sessie in deze browser opruimen, zodat die
-        // nooit stilzwijgend blijft hangen als het wisselen hieronder faalt.
-        await supabase.auth.signOut()
-
-        // Twee mogelijke linkformaten van Supabase: PKCE (?code=...) of het oudere
-        // implicit-formaat (#access_token=...&refresh_token=...).
-        const { error } = code
-          ? await supabase.auth.exchangeCodeForSession(code)
-          : await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+      if (linkFoutCode) {
+        // Supabase stuurt terug met #error_code=... als de link al gebruikt of verlopen
+        // is (bijv. doordat een virusscanner in de mail de link al heeft geopend).
+        window.history.replaceState(null, '', window.location.pathname)
+        setLinkFout(`Deze link is verlopen of al gebruikt (${linkFoutCode}). Vraag een nieuwe uitnodiging of reset-link aan.`)
+        setUser(null)
+      } else if (heeftToken) {
+        // Drie mogelijke linkformaten van Supabase:
+        //  - token_hash (?token_hash=...&type=...) — werkt ook op een ander apparaat/browser
+        //  - PKCE (?code=...) — alleen in de browser waar de reset is aangevraagd
+        //  - implicit (#access_token=...&refresh_token=...) — o.a. links vanuit het dashboard
+        // Let op: NIET vooraf uitloggen — signOut() wist ook de PKCE code-verifier,
+        // waardoor exchangeCodeForSession altijd faalde. Een geslaagde wissel vervangt
+        // een eventuele oude sessie vanzelf; bij een mislukte wissel loggen we hieronder uit.
+        const { data: resultaat, error } = tokenHash
+          ? await supabase.auth.verifyOtp({ token_hash: tokenHash, type: type || 'recovery' })
+          : code
+            ? await supabase.auth.exchangeCodeForSession(code)
+            : await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
 
         window.history.replaceState(null, '', window.location.pathname)
         if (error) {
+          // Nooit een oude sessie stilzwijgend laten hangen als de link niet werkte.
+          await supabase.auth.signOut()
           setLinkFout('Deze link is verlopen of al gebruikt. Vraag een nieuwe uitnodiging of reset-link aan.')
           setUser(null)
         } else {
           const { data: { user } } = await supabase.auth.getUser()
           verwerkUser(user)
-          setMoetWachtwoordInstellen(true)
+          const isUitnodigingOfReset =
+            type === 'invite' || type === 'recovery' || resultaat?.redirectType === 'recovery'
+          if (isUitnodigingOfReset) setMoetWachtwoordInstellen(true)
         }
       } else {
         const { data: { user } } = await supabase.auth.getUser()
