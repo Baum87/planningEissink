@@ -6,6 +6,7 @@ import { avatarKleur } from '../lib/avatar'
 import { profielenUitProjecten } from '../lib/profielen'
 import { getMaandag, plusDagen, naarStr, isoWeek, fDag, fDagNaam, fDatumLang, plusWerkdagen } from '../lib/datum'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { SCHERMHOOGTE } from '../lib/viewport'
 import { useZoek } from '../hooks/useZoek'
 
 // ─── Constanten ───────────────────────────────────────────────────────────────
@@ -287,8 +288,8 @@ export default function Overzicht() {
 
       {/* Grid */}
       <div
-        className="border border-gray-200 rounded-xl overflow-auto"
-        style={{ maxHeight: 'calc(100vh - 185px)' }}
+        className="border border-gray-200 rounded-xl overflow-auto overscroll-contain"
+        style={{ maxHeight: `calc(${SCHERMHOOGTE} - 185px)` }}
       >
         {/* Even breed als de volledige tabel, zodat de sticky kopregels bij horizontaal
             scrollen hun achtergrond houden (anders schijnen de rijen erdoorheen). */}
