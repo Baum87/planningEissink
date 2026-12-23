@@ -290,7 +290,9 @@ export default function Overzicht() {
         className="border border-gray-200 rounded-xl overflow-auto"
         style={{ maxHeight: 'calc(100vh - 185px)' }}
       >
-        <div>
+        {/* Even breed als de volledige tabel, zodat de sticky kopregels bij horizontaal
+            scrollen hun achtergrond houden (anders schijnen de rijen erdoorheen). */}
+        <div style={{ minWidth: naamBreedte + zDagen.length * dagBreedte }}>
           {/* Week-header — verborgen op mobiel (toolbar toont periode al) */}
           <div
             className={`sticky top-0 z-20 bg-white border-b border-gray-200 ${isMobile ? 'hidden' : 'flex'}`}
