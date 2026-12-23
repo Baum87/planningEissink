@@ -138,14 +138,14 @@ export default function Statistieken() {
   const dagTickInterval = dagPeriode <= 30 ? 4 : dagPeriode <= 60 ? 6 : 9
 
   return (
-    <div className="p-6 max-w-5xl mx-auto">
+    <div className="sm:p-6 max-w-5xl mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Statistieken</h1>
         <p className="text-sm text-gray-500 mt-1">Overzicht ingeplande monteurs</p>
       </div>
 
       {/* KPI kaarten */}
-      <div className="grid grid-cols-3 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white border border-gray-200 rounded-xl p-4">
           <p className="text-xs text-gray-500 uppercase tracking-wide">Ingepland {vandaag.getFullYear()}</p>
           <p className="text-3xl font-bold text-gray-900 mt-1">{kpiJaar.totaal}</p>

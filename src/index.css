@@ -10,6 +10,17 @@
   }
 }
 
+/* iPhone/Safari zoomt automatisch in op invoervelden met tekst < 16px en zoomt
+   daarna niet terug, waardoor de pagina 'verschoven' blijft. Op kleine schermen
+   daarom minimaal 16px voor invoervelden. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 @media print {
   @page {
     size: A0 landscape;
