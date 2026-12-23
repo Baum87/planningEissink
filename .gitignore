@@ -17,8 +17,24 @@ dist-ssr
 
 exportsPlanning/
 supabase/.temp/
+supabase/.branches/
 dataRB/
 *.zip
+
+# Omgevingsvariabelen / geheimen (.env.local valt ook onder *.local)
+.env
+.env.*
+!.env.example
+
+# Data-exports en back-ups — mogen nooit in de (publieke) repo
+*.csv
+*.xlsx
+*.dump
+*.backup
+backup*/
+
+# Vercel CLI
+.vercel
 
 # Editor directories and files
 .vscode/*

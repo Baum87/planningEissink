@@ -19,7 +19,6 @@ import { useZoek } from '../hooks/useZoek'
 
 // ─── Constanten ───────────────────────────────────────────────────────────────
 
-const NAAM_B   = 280
 const WEEK_B   = 85
 const WEKEN    = 42
 const ROW_H    = 48

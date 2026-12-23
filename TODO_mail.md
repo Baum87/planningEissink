@@ -4,7 +4,7 @@
 
 Bij het testen van de routing-refactor (zie TODO_routing.md, stap 8) bleek:
 uitnodiging/wachtwoord-reset-mail komt wél aan op een privé Outlook-adres,
-maar **niet** op het werk-e-mailadres `remco@eissink.nl` (ook Microsoft/
+maar **niet** op het werk-e-mailadres (`@eissink.nl`) (ook Microsoft/
 Outlook, zakelijk tenant).
 
 Losstaand van de routing-refactor — de mail wordt nooit verzonden/ontvangen,
@@ -34,7 +34,7 @@ soort bericht waar zulke filters extra alert op staan.
       afzenderdomeinen blokkeert vóór quarantaine — vereist ook
       tenant-adminrechten om te checken.
 - [ ] Resend-dashboard (als daar toegang toe is): logs bekijken of de mail
-      naar `remco@eissink.nl` daadwerkelijk is afgeleverd (bounce/reject)
+      naar het werkadres (`@eissink.nl`) daadwerkelijk is afgeleverd (bounce/reject)
       of dat Resend meldt dat hij is aangenomen door de ontvangende server.
 
 ## Status

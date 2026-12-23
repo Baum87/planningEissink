@@ -2,10 +2,6 @@ import { useState, useMemo, useEffect } from 'react'
 import { getMaandag, naarStr, isoWeek } from '../lib/datum'
 import { useProfielen, usePeriodes } from '../hooks/queries'
 
-function vandaagMaandag() {
-  return naarStr(getMaandag(new Date()))
-}
-
 export default function PrognoseModal({
   project,
   startDatum,

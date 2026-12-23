@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
   DndContext, DragOverlay,
@@ -18,7 +18,7 @@ import { useMonteurs, useGroepen, useToewijzingen, useProjecten, usePeriodes, us
 import { projKleur } from '../lib/kleurenpalet'
 import { profielenUitProjecten } from '../lib/profielen'
 import { avatarKleur, initialen, monteurNaam } from '../lib/avatar'
-import { getMaandag, plusDagen, naarStr, isoWeek, fDag, fDagNaam, prevWerkdag, nextWerkdag, plusWerkdagen, aaneengesloten } from '../lib/datum'
+import { getMaandag, plusDagen, naarStr, isoWeek, fDag, fDagNaam, plusWerkdagen, aaneengesloten } from '../lib/datum'
 import { useIsMobile } from '../hooks/useIsMobile'
 import { useZoek } from '../hooks/useZoek'
 import InplanModal from '../components/InplanModal'
@@ -237,12 +237,6 @@ export default function Planning({ onNavigate }) {
   const hardSkipDagen = useMemo(() => {
     const set = new Set()
     for (const [date, p] of periodeMap) { if (p.blokkeer !== false) set.add(date) }
-    return set
-  }, [periodeMap])
-
-  const softSkipDagen = useMemo(() => {
-    const set = new Set()
-    for (const [date, p] of periodeMap) { if (p.blokkeer === false) set.add(date) }
     return set
   }, [periodeMap])
 
