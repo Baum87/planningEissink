@@ -32,10 +32,13 @@ const ROW_H  = 48
 const WEEK_H = 32
 const DAG_H  = 40
 
-function parseVanParam(param) {
+// Desktop toont altijd hele weken (start op maandag). Mobiel schuift per 3
+// werkdagen, dus daar mag de startdatum NIET naar maandag worden afgerond —
+// anders valt "volgende" (ma + 3 werkdagen = do) terug op dezelfde maandag.
+function parseVanParam(param, opMaandag = true) {
   if (param) {
     const d = new Date(param + 'T00:00:00')
-    if (!isNaN(d)) return getMaandag(d)
+    if (!isNaN(d)) return opMaandag ? getMaandag(d) : d
   }
   return getMaandag(new Date())
 }
@@ -80,13 +83,15 @@ export default function Planning({ onNavigate }) {
   const vandaag = naarStr(new Date())
   const kanInplannen = heeftVolledigeToegang(rol)
 
+  const isMobile = useIsMobile()
+
   const [searchParams, setSearchParams] = useSearchParams()
   const vanParam = searchParams.get('van')
-  const startDatum = useMemo(() => parseVanParam(vanParam), [vanParam])
+  const startDatum = useMemo(() => parseVanParam(vanParam, !isMobile), [vanParam, isMobile])
 
   function navigeerRelatief(berekenNieuw) {
     setSearchParams((prev) => {
-      const basis = parseVanParam(prev.get('van'))
+      const basis = parseVanParam(prev.get('van'), !isMobile)
       const next = new URLSearchParams(prev)
       next.set('van', naarStr(berekenNieuw(basis)))
       return next
@@ -112,8 +117,6 @@ export default function Planning({ onNavigate }) {
   const [modal, setModal] = useState(null)
   const [monteurPopup, setMonteurPopup] = useState(null)
   const [dragData, setDragData] = useState(null)
-
-  const isMobile = useIsMobile()
 
   // ── Datum berekeningen ──────────────────────────────────────────────────────
 

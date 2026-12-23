@@ -166,13 +166,13 @@ export default function Monteurs() {
             </button>
           ))}
         </div>}
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 w-full sm:w-auto">
           <input
             type="search"
             placeholder="Zoek monteur…"
             value={zoek}
             onChange={(e) => setZoek(e.target.value)}
-            className="w-48 px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-gray-400 transition-colors"
+            className="flex-1 min-w-0 sm:flex-none sm:w-48 px-3 py-2 text-sm border border-gray-200 rounded-lg outline-none focus:border-gray-400 transition-colors"
           />
           {kanBewerken && (
             <button
