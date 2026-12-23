@@ -16,6 +16,7 @@ import {
 } from '../services/prognoseService'
 import PrognoseModal from '../components/PrognoseModal'
 import { useZoek } from '../hooks/useZoek'
+import { SCHERMHOOGTE } from '../lib/viewport'
 
 // ─── Constanten ───────────────────────────────────────────────────────────────
 
@@ -559,8 +560,8 @@ export default function Prognose() {
       {/* ── Grid — zelfde container-aanpak als Planning ───────────────────────── */}
       <div
         ref={containerRef}
-        className="border border-gray-200 rounded-xl overflow-auto prognose-scroll-container"
-        style={{ maxHeight: 'calc(100vh - 160px)', userSelect: drag ? 'none' : 'auto' }}
+        className="border border-gray-200 rounded-xl overflow-auto overscroll-contain prognose-scroll-container"
+        style={{ maxHeight: `calc(${SCHERMHOOGTE} - 160px)`, userSelect: drag ? 'none' : 'auto' }}
       >
         <div className="min-w-[2976px] sm:min-w-[3850px]">
 

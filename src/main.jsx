@@ -6,6 +6,10 @@ import * as Sentry from '@sentry/react'
 import './index.css'
 import App from './App.jsx'
 
+// Na verversen altijd bovenaan beginnen i.p.v. de oude scrollpositie te herstellen
+// (anders kon de zoek-/datumbalk op mobiel onder de header beginnen).
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+
 Sentry.init({
   dsn: import.meta.env.VITE_SENTRY_DSN,
   environment: import.meta.env.MODE,

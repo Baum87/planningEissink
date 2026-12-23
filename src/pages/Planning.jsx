@@ -20,6 +20,7 @@ import { profielenUitProjecten } from '../lib/profielen'
 import { avatarKleur, initialen, monteurNaam } from '../lib/avatar'
 import { getMaandag, plusDagen, naarStr, isoWeek, fDag, fDagNaam, plusWerkdagen, aaneengesloten } from '../lib/datum'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { SCHERMHOOGTE } from '../lib/viewport'
 import { useZoek } from '../hooks/useZoek'
 import InplanModal from '../components/InplanModal'
 import MonteurPopup from '../components/MonteurPopup'
@@ -583,8 +584,8 @@ export default function Planning({ onNavigate }) {
 
       {/* Grid */}
       <div
-        className="border border-gray-200 rounded-xl overflow-auto"
-        style={{ maxHeight: 'calc(100vh - 185px)' }}
+        className="border border-gray-200 rounded-xl overflow-auto overscroll-contain"
+        style={{ maxHeight: `calc(${SCHERMHOOGTE} - 187px)` }}
       >
         {/* Even breed als de volledige tabel, zodat de sticky kopregels bij horizontaal
             scrollen hun achtergrond houden (anders schijnen de rijen erdoorheen). */}

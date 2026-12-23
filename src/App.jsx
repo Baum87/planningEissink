@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { SCHERMHOOGTE } from './lib/viewport'
 import { TenantProvider, useTenant } from './context/TenantContext'
 import Login from './pages/Login'
 import Planning from './pages/Planning'
@@ -277,7 +278,7 @@ function AppInner() {
 
       <main
         className={`px-6 py-6${activeTab !== 'planning' && activeTab !== 'overzicht' && activeTab !== 'prognose' ? ' max-w-screen-xl mx-auto' : ''}${activeTab === 'projecten' || activeTab === 'monteurs' ? ' flex flex-col overflow-hidden' : ''}`}
-        style={activeTab === 'projecten' || activeTab === 'monteurs' ? { height: 'calc(100vh - 57px)' } : undefined}
+        style={activeTab === 'projecten' || activeTab === 'monteurs' ? { height: `calc(${SCHERMHOOGTE} - 57px)` } : undefined}
       >
         <Routes>
           <Route path="/" element={<Navigate to={`/${eersteToegestaneTab}`} replace />} />
